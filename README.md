@@ -2,7 +2,14 @@
 
 **Btnn's custom Homebrew** — a faster, simpler, modern dashboard for RGH Xbox 360 consoles, designed as an alternative to Aurora.
 
-> **Status: design prototype.** This repository currently contains the interactive look-and-feel prototype (`index.html`). It is not yet a console build — there is no `.xex` release yet. Scan times, temperatures, disk sizes and IP addresses shown in the prototype are placeholder examples, to be replaced by real measurements on console hardware.
+> **Status: v0.1 console proof.** The approved v4 design now builds as a real
+> `default.xex` (source in `src/BtnnBrew/`, see `src/README.md`): text-only
+> boot screen, animated library with placeholder covers, layouts, colors,
+> UI sounds and an FPS readout. It runs alongside Aurora — nothing about
+> DashLaunch or boot config changes. Real game scanning, cover art, title
+> launching and FTP are the next milestones; temperatures, disk sizes and
+> IP shown in v0.1 are placeholders, not measurements. The interactive
+> design prototype is still in `index.html`.
 
 ## Try the prototype
 
@@ -28,18 +35,23 @@ Open `index.html` in any browser, or enable GitHub Pages for this repository (Se
 ## Roadmap
 
 1. ✅ Interactive design prototype (this repo)
-2. ⬜ Native proof build: bootable `default.xex`, animated library, launch one real game, frame-time overlay
-3. ⬜ Real library scan (XEX/GOD headers, TitleID/MediaID), cover cache, search/favorites/categories
-4. ⬜ Content pages: DLC, title updates, trainers, file manager, FTP server tested against FileZilla
-5. ⬜ Settings, themes/colors, sound packs, console info from real sensors
-6. ⬜ Measured comparison vs Aurora on the same console and library (cold boot, scroll FPS, search, scan)
-7. ⬜ DashLaunch default boot — only after on-console proof, Aurora stays as fallback until then
+2. ✅ Console proof build: bootable `default.xex`, animated library, frame-time overlay (v0.1, `src/BtnnBrew/`)
+3. ⬜ Launch one real game from the library
+4. ⬜ Real library scan (XEX/GOD headers, TitleID/MediaID), cover cache, search/favorites/categories
+5. ⬜ Content pages: DLC, title updates, trainers, file manager, FTP server tested against FileZilla
+6. ⬜ Settings, themes/colors, sound packs, console info from real sensors
+7. ⬜ Measured comparison vs Aurora on the same console and library (cold boot, scroll FPS, search, scan)
+8. ⬜ DashLaunch default boot — only after on-console proof, Aurora stays as fallback until then
 
 Not planned for v1: LiNK, Aurora plugin/script compatibility, ConnectX.
 
-## Build route (planned)
+## Build route
 
-Native C++ for the console, running alongside Aurora first. The web prototype in this repo is only for approving the look, layout, colors and sounds before the native build starts.
+v0.1 is built with the Xbox 360 Homebrew App Development Kit (.NET 10 +
+Avalonia/Skia on the GPU) because it produces a real `default.xex` without
+Microsoft XDK material and without Docker. A native C++ build (xexkit) is
+still on the table; the frame-time readout in the proof is how that gets
+decided — measured on hardware, not promised. See `src/README.md`.
 
 ## Notes
 
