@@ -1,0 +1,473 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>BtnnBrew — Btnn's custom Homebrew</title><style>body{margin:0;background:#0a0d0a;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}.wrap{width:min(1280px,100%)}</style></head><body><div class='wrap'><style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+.bb{--acc:#6fdc4e;--acc2:#c9f79e;--glow:#2f7a3d;--glow2:#123d22;--bgc:#070a08;--ink:#f4f7f2;container-type:inline-size;width:100%;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}
+.bb-stage{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:18px;background:var(--bgc);box-shadow:0 24px 60px rgba(0,0,0,.45);isolation:isolate;transition:background 500ms ease}
+.bb-bg{position:absolute;inset:0;background:radial-gradient(85cqw 52cqw at 80% -12%,var(--glow) 0%,transparent 55%),radial-gradient(65cqw 48cqw at 4% 112%,var(--glow2) 0%,transparent 60%),linear-gradient(155deg,rgba(255,255,255,.05),transparent 45%)}
+.bb-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 92% at 50% 38%,transparent 52%,rgba(0,0,0,.58) 100%)}
+.bb-orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;animation:bb-drift 12s ease-in-out infinite alternate}
+.bb-orb.a{width:32cqw;height:32cqw;right:-6cqw;top:-15cqw;background:var(--glow)}
+.bb-orb.b{width:24cqw;height:24cqw;left:-8cqw;bottom:-16cqw;background:var(--glow2);animation-delay:-6s}
+@keyframes bb-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-3cqw,2.4cqw) scale(1.14)}}
+.bb-ui{position:absolute;inset:0;display:flex;flex-direction:column;padding:2.7cqw 3.8cqw 2.2cqw;z-index:2}
+.bb-top{display:flex;align-items:center;gap:3cqw}
+.bb-logo{display:flex;align-items:center;gap:1.1cqw;font-weight:800;font-size:2.35cqw;letter-spacing:.01em}
+.bb-logo b{color:var(--acc);transition:color 400ms ease}
+.bb-mark{width:3.5cqw;height:3.5cqw;border-radius:1.05cqw;background:linear-gradient(145deg,var(--acc2),var(--acc) 55%,var(--glow));display:grid;place-items:center;font-size:2cqw;font-weight:900;color:#0a140a;box-shadow:0 .8cqw 2.6cqw rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55);flex:none;transition:background 400ms ease}
+.bb-logo small{display:block;font-size:.92cqw;font-weight:600;letter-spacing:.26em;color:rgba(240,248,240,.52);text-transform:uppercase;margin-top:.2cqw}
+.bb-tabs{display:flex;gap:.6cqw;margin-left:.6cqw}
+.bb-tab{appearance:none;border:1px solid transparent;background:transparent;color:rgba(240,248,240,.64);font:inherit;font-size:1.52cqw;font-weight:600;padding:.8cqw 1.65cqw;border-radius:99px;cursor:pointer;transition:all 260ms ease}
+.bb-tab.on{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.bb-clock{margin-left:auto;display:flex;align-items:center;gap:1.7cqw;font-size:1.5cqw;font-weight:600;color:rgba(240,248,240,.8);white-space:nowrap}
+.bb-avatar{width:3.5cqw;height:3.5cqw;border-radius:50%;background:linear-gradient(145deg,var(--acc2),var(--acc));display:grid;place-items:center;font-weight:800;font-size:1.65cqw;color:#0a140a;box-shadow:0 0 0 .26cqw rgba(255,255,255,.22)}
+.bb-info{display:flex;gap:.75cqw;margin-top:1.9cqw}
+.bb-stat{flex:1;background:rgba(10,15,11,.5);border:1px solid rgba(255,255,255,.09);border-radius:1.15cqw;padding:.85cqw 1.15cqw;backdrop-filter:blur(10px);min-width:0}
+.bb-stat span{display:block;font-size:.98cqw;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,248,240,.48);white-space:nowrap}
+.bb-stat b{display:block;font-size:1.62cqw;margin-top:.3cqw;white-space:nowrap}
+.bb-stat b em{font-style:normal;color:var(--acc);transition:color 400ms ease}
+.bb-mini{height:.55cqw;border-radius:99px;background:rgba(255,255,255,.13);margin-top:.65cqw;overflow:hidden}
+.bb-mini i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 600ms ease,background 400ms ease}
+.bb-main{flex:1;position:relative;min-height:0;margin-top:1.4cqw}
+.bb-screen{position:absolute;inset:0;opacity:0;transform:translateY(1.5cqw);pointer-events:none;transition:opacity 380ms ease,transform 380ms cubic-bezier(.2,.9,.25,1)}
+.bb-screen.on{opacity:1;transform:none;pointer-events:auto}
+.bb-layouts{position:absolute;top:0;right:0;z-index:6;display:flex;gap:.55cqw;background:rgba(10,15,11,.55);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:.45cqw;backdrop-filter:blur(10px)}
+.bb-lay{appearance:none;border:0;background:transparent;color:rgba(240,248,240,.66);font:inherit;font-size:1.32cqw;font-weight:700;padding:.62cqw 1.35cqw;border-radius:99px;cursor:pointer;transition:all 260ms ease}
+.bb-lay.on{background:linear-gradient(120deg,var(--acc2),var(--acc));color:#0a140a}
+.bb-hero{position:absolute;left:0;top:4%;width:50%;z-index:3;transition:all 500ms cubic-bezier(.2,.9,.25,1)}
+.bb-screen[data-layout="grid"] .bb-hero{top:0;width:62%}
+.bb-screen[data-layout="grid"] .bb-title{font-size:3.6cqw}
+.bb-screen[data-layout="grid"] .bb-desc,.bb-screen[data-layout="grid"] .bb-actions{display:none}
+.bb-screen[data-layout="showcase"] .bb-hero{width:44%;top:9%}
+.bb-eyebrow{display:flex;align-items:center;gap:1.1cqw;font-size:1.3cqw;font-weight:700;letter-spacing:.32em;color:var(--acc2);text-transform:uppercase;transition:color 400ms ease}
+.bb-eyebrow::before{content:"";width:3.4cqw;height:.32cqw;border-radius:99px;background:linear-gradient(90deg,var(--acc),transparent)}
+.bb-title{font-size:5.9cqw;line-height:.98;font-weight:800;letter-spacing:-.015em;margin:1.3cqw 0 1.25cqw;text-shadow:0 1.2cqw 3.4cqw rgba(0,0,0,.5);transition:font-size 500ms ease}
+.bb-meta{display:flex;gap:.75cqw;flex-wrap:wrap}
+.bb-chip{font-size:1.3cqw;font-weight:600;color:rgba(245,250,245,.88);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);padding:.52cqw 1.1cqw;border-radius:99px}
+.bb-chip.hot{color:#0b160c;background:linear-gradient(120deg,var(--acc2),var(--acc));border-color:transparent}
+.bb-desc{margin-top:1.45cqw;font-size:1.66cqw;line-height:1.45;color:rgba(238,246,238,.76);max-width:41cqw}
+.bb-actions{display:flex;gap:1.05cqw;margin-top:2.15cqw}
+.bb-btn{appearance:none;font:inherit;cursor:pointer;border-radius:1.1cqw;padding:1.05cqw 2.05cqw;font-size:1.55cqw;font-weight:700;display:flex;align-items:center;gap:.95cqw;transition:transform 200ms ease,background 250ms ease}
+.bb-btn:active{transform:scale(.96)}
+.bb-btn.launch{border:0;color:#0a140a;background:linear-gradient(120deg,var(--acc2),var(--acc));box-shadow:0 1.1cqw 3cqw rgba(0,0,0,.4)}
+.bb-btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(8px)}
+.bb-pad{width:2.2cqw;height:2.2cqw;border-radius:50%;display:grid;place-items:center;font-size:1.2cqw;font-weight:800;flex:none}
+.pad-a{background:#52b043;color:#fff}.pad-y{background:#f2c531;color:#221a00}.pad-x{background:#3d7bd6;color:#fff}.pad-b{background:#d64541;color:#fff}
+.bb-flow{position:absolute;inset:0;perspective:95cqw;pointer-events:none}
+.bb-cover{position:absolute;left:50%;top:56%;width:13.6cqw;aspect-ratio:3/4.05;border-radius:1cqw;cursor:pointer;pointer-events:auto;transition:transform 620ms cubic-bezier(.22,.9,.24,1),opacity 450ms ease,filter 450ms ease;box-shadow:0 2cqw 4.2cqw rgba(0,0,0,.55);overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.bb-cover::before{content:"";position:absolute;inset:0;background:var(--art)}
+.bb-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 32%),linear-gradient(to top,rgba(0,0,0,.62),transparent 46%)}
+.bb-cover .strip{position:absolute;top:0;left:0;right:0;z-index:2;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#0d1f08;font-size:.98cqw;font-weight:800;letter-spacing:.22em;padding:.58cqw .85cqw;transition:background 400ms ease}
+.bb-cover .ct{position:absolute;z-index:2;left:1cqw;right:1cqw;bottom:1.05cqw;font-weight:800;font-size:1.9cqw;line-height:1.05;text-shadow:0 .4cqw 1.4cqw rgba(0,0,0,.7)}
+.bb-cover .cs{position:absolute;z-index:2;left:1cqw;bottom:4.35cqw;font-size:1.02cqw;font-weight:700;letter-spacing:.24em;color:rgba(255,255,255,.75);text-transform:uppercase}
+.bb-cover.sel{box-shadow:0 2.4cqw 5cqw rgba(0,0,0,.6),0 0 0 .3cqw var(--acc2),0 0 4.2cqw var(--glow)}
+.bb-count{position:absolute;right:0;bottom:2%;text-align:right;font-size:1.35cqw;color:rgba(240,248,240,.6);font-weight:600;line-height:1.65;z-index:3}
+.bb-count b{display:block;font-size:2.4cqw;color:#fff}
+.bb-panel{position:absolute;inset:1% 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1.9cqw}
+.bb-card{background:rgba(11,16,12,.58);border:1px solid rgba(255,255,255,.11);border-radius:1.7cqw;padding:2.1cqw;backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2cqw 4.4cqw rgba(0,0,0,.35);overflow:hidden}
+.bb-card h3{font-size:1.32cqw;letter-spacing:.3em;text-transform:uppercase;color:var(--acc2);margin-bottom:1.35cqw;transition:color 400ms ease}
+.bb-row{display:flex;align-items:center;gap:1.3cqw;padding:.95cqw .3cqw;border-bottom:1px solid rgba(255,255,255,.07);font-size:1.55cqw}
+.bb-row:last-child{border-bottom:0}
+.bb-row .grow{flex:1;min-width:0}
+.bb-row small{display:block;color:rgba(238,246,238,.55);font-size:1.24cqw;margin-top:.22cqw}
+.bb-row .val{font-weight:700;white-space:nowrap}
+.bb-bar{height:.8cqw;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:.7cqw}
+.bb-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 700ms ease}
+.bb-toggle{width:5cqw;height:2.8cqw;border-radius:99px;background:rgba(255,255,255,.14);position:relative;flex:none;cursor:pointer;border:1px solid rgba(255,255,255,.14);transition:background 300ms ease}
+.bb-toggle::after{content:"";position:absolute;top:.3cqw;left:.32cqw;width:2cqw;height:2cqw;border-radius:50%;background:#fff;transition:transform 320ms cubic-bezier(.2,.9,.3,1.25)}
+.bb-toggle.on{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.bb-toggle.on::after{transform:translateX(2.15cqw)}
+.bb-presets{display:flex;gap:.9cqw;flex-wrap:wrap}
+.bb-preset{width:4.6cqw;height:4.6cqw;border-radius:1.2cqw;cursor:pointer;border:.28cqw solid rgba(255,255,255,.14);transition:transform 220ms ease,border-color 220ms ease}
+.bb-preset:hover{transform:translateY(-.35cqw) scale(1.05)}
+.bb-preset.on{border-color:#fff;transform:scale(1.08)}
+.bb-pickers{display:grid;grid-template-columns:1fr 1fr;gap:.9cqw 1.6cqw;margin-top:1.2cqw}
+.bb-pick{display:flex;align-items:center;gap:1cqw;font-size:1.42cqw;font-weight:600}
+.bb-pick input{appearance:none;-webkit-appearance:none;width:3.6cqw;height:3.6cqw;border-radius:1cqw;border:1px solid rgba(255,255,255,.25);background:transparent;padding:0;cursor:pointer;flex:none}
+.bb-pick input::-webkit-color-swatch-wrapper{padding:.25cqw}
+.bb-pick input::-webkit-color-swatch{border:0;border-radius:.75cqw}
+.bb-seg{display:flex;gap:.5cqw;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:.4cqw}
+.bb-seg button{appearance:none;border:0;background:transparent;color:rgba(240,248,240,.66);font:inherit;font-size:1.3cqw;font-weight:700;padding:.6cqw 1.25cqw;border-radius:99px;cursor:pointer;transition:all 250ms ease;white-space:nowrap}
+.bb-seg button.on{background:linear-gradient(120deg,var(--acc2),var(--acc));color:#0a140a}
+.bb-range{width:16cqw;accent-color:var(--acc)}
+.bb-foot{display:flex;align-items:center;gap:2.5cqw;padding-top:1.5cqw;font-size:1.38cqw;font-weight:600;color:rgba(240,248,240,.72)}
+.bb-hint{display:flex;align-items:center;gap:.75cqw}
+.bb-hint .bb-pad{width:2cqw;height:2cqw;font-size:1.05cqw}
+.bb-foot .right{margin-left:auto;display:flex;gap:2.1cqw;color:rgba(240,248,240,.5)}
+.bb-toast{position:absolute;left:50%;bottom:10.5%;transform:translate(-50%,2cqw);z-index:8;background:rgba(10,16,11,.85);border:1px solid var(--acc);color:#eaffdf;font-size:1.55cqw;font-weight:700;padding:1.1cqw 2.3cqw;border-radius:99px;opacity:0;pointer-events:none;transition:all 360ms cubic-bezier(.2,.9,.3,1.2);white-space:nowrap;backdrop-filter:blur(10px)}
+.bb-toast.show{opacity:1;transform:translate(-50%,0)}
+.bb-boot{position:absolute;inset:0;z-index:20;background:radial-gradient(70cqw 45cqw at 50% 30%,var(--glow) 0%,transparent 60%),var(--bgc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;transition:opacity 650ms ease;cursor:pointer}
+.bb-boot.gone{opacity:0;pointer-events:none}
+.bb-bootmark{width:11cqw;height:11cqw;border-radius:3cqw;background:linear-gradient(145deg,var(--acc2),var(--acc) 55%,var(--glow));display:grid;place-items:center;font-size:6.4cqw;font-weight:900;color:#0a140a;box-shadow:0 2.4cqw 6cqw rgba(0,0,0,.5),0 0 6cqw var(--glow);animation:bb-bootin 900ms cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes bb-bootin{from{opacity:0;transform:scale(.7) translateY(3cqw)}to{opacity:1;transform:none}}
+.bb-bootname{font-size:5.6cqw;font-weight:800;letter-spacing:.01em;animation:bb-fadeup 800ms 180ms ease both}
+.bb-bootname b{color:var(--acc)}
+.bb-bootsub{font-size:1.9cqw;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:rgba(240,248,240,.66);animation:bb-fadeup 800ms 340ms ease both}
+@keyframes bb-fadeup{from{opacity:0;transform:translateY(1.6cqw)}to{opacity:1;transform:none}}
+.bb-bootbar{width:34cqw;height:.85cqw;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:2.2cqw}
+.bb-bootbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 420ms ease}
+.bb-bootstep{font-size:1.5cqw;font-weight:600;color:rgba(240,248,240,.62);min-height:2cqw}
+@media (prefers-reduced-motion:reduce){.bb *{animation:none!important;transition-duration:1ms!important}}
+
+/* ===== v3: simpler, modern, games first ===== */
+.bb-ui{padding:2cqw 3cqw 1.6cqw}
+.bb-logo{font-size:1.75cqw}.bb-mark{width:2.7cqw;height:2.7cqw;border-radius:.85cqw;font-size:1.55cqw}
+.bb-logo small{display:none}
+.bb-tab{font-size:1.28cqw;padding:.6cqw 1.3cqw}
+.bb-clock{font-size:1.28cqw}.bb-avatar{width:2.7cqw;height:2.7cqw;font-size:1.3cqw}
+.bb-info{gap:2.2cqw;margin-top:1.15cqw;padding:0 .3cqw}
+.bb-stat{flex:none;background:none;border:0;padding:0;backdrop-filter:none;display:flex;align-items:baseline;gap:.7cqw}
+.bb-stat span{font-size:1cqw}
+.bb-stat b{font-size:1.28cqw;margin:0}
+.bb-mini{display:none}
+.bb-main{margin-top:.6cqw}
+.bb-hero{top:auto;bottom:5%;width:40%}
+.bb-screen[data-layout="grid"] .bb-hero{top:auto;bottom:1%;width:50%}
+.bb-screen[data-layout="grid"] .bb-title{font-size:2.6cqw}
+.bb-screen[data-layout="showcase"] .bb-hero{top:auto;bottom:16%;width:42%}
+.bb-eyebrow{display:none}
+.bb-title{font-size:3.5cqw;margin:0 0 .9cqw}
+.bb-chip{font-size:1.15cqw;padding:.42cqw .95cqw}
+.bb-desc{display:none}
+.bb-actions{margin-top:1.3cqw;gap:.8cqw}
+.bb-btn{padding:.8cqw 1.6cqw;font-size:1.32cqw;border-radius:.95cqw}
+.bb-pad{width:1.9cqw;height:1.9cqw;font-size:1.05cqw}
+.bb-cover{width:19cqw;top:50%;border-radius:1.2cqw}
+.bb-cover .ct{font-size:2.3cqw;left:1.3cqw;bottom:1.3cqw}
+.bb-cover .cs{font-size:1.15cqw;left:1.3cqw;bottom:5.2cqw}
+.bb-cover .strip{font-size:1.05cqw;padding:.65cqw 1cqw}
+.bb-count{font-size:1.15cqw;bottom:4%}
+.bb-count b{font-size:1.9cqw}
+.bb-layouts{padding:.35cqw}
+.bb-lay{font-size:1.15cqw;padding:.52cqw 1.1cqw}
+.bb-card{padding:1.8cqw;border-radius:1.5cqw}
+.bb-card h3{font-size:1.15cqw;margin-bottom:1cqw}
+.bb-row{font-size:1.38cqw;padding:.85cqw .2cqw}
+.bb-foot{font-size:1.12cqw;padding-top:1.1cqw;opacity:.75}
+.bb-hint .bb-pad{width:1.7cqw;height:1.7cqw;font-size:.95cqw}
+.bb-bootmark{width:8.5cqw;height:8.5cqw;border-radius:2.4cqw;font-size:5cqw}
+.bb-bootname{font-size:4.4cqw}
+.bb-bootsub{font-size:1.55cqw}
+
+/* ===== v4: minimal, premium, text only ===== */
+.bb-mark,.bb-bootmark{display:none!important}
+.bb-logo{font-size:1.9cqw;font-weight:750;letter-spacing:.02em}
+.bb-tabs{gap:.2cqw}.bb-tab{font-size:1.22cqw;padding:.55cqw 1.15cqw;color:rgba(240,248,240,.5)}
+.bb-tab.on{background:rgba(255,255,255,.09)}
+.bb-avatar{display:none}
+.bb-info{margin-top:.9cqw;gap:2.6cqw;opacity:.62}
+.bb-stat span{font-size:.92cqw;letter-spacing:.16em}
+.bb-stat b{font-size:1.18cqw;font-weight:600}
+.bb-stat:nth-child(4),.bb-stat:nth-child(6){display:none}
+.bb-layouts{display:none!important}
+.bb-hero{bottom:6.5%;width:44%}
+.bb-title{font-size:3.1cqw;font-weight:750;margin:0 0 1.1cqw}
+.bb-meta{display:none}
+.bb-actions{margin-top:0}
+#bbDetails,#bbFav{display:none}
+.bb-btn.launch{padding:.85cqw 1.9cqw;font-size:1.3cqw;border-radius:99px}
+.bb-count,.bb-foot{display:none!important}
+.bb-cover{width:21cqw;top:49%}
+.bb-cover .strip{display:none}
+.bb-cover .cs{display:none}
+.bb-cover .ct{font-size:2.2cqw}
+.bb-screen[data-layout="grid"] .bb-hero{display:none}
+.bb-screen[data-layout="showcase"] .bb-hero{bottom:20%}
+.bb-panel{inset:3% 2% 2%;gap:5cqw}
+.bb-card{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:.6cqw}
+.bb-card h3{font-size:1.05cqw;letter-spacing:.34em;opacity:.85;margin-bottom:1.6cqw}
+.bb-row{font-size:1.32cqw;padding:1.05cqw .1cqw;border-bottom:1px solid rgba(255,255,255,.06)}
+.bb-preset{width:3.9cqw;height:3.9cqw;border-radius:1cqw}
+.bb-pick{font-size:1.25cqw}.bb-pick input{width:3cqw;height:3cqw}
+.bb-seg button{font-size:1.18cqw;padding:.52cqw 1.05cqw}
+.bb-boot{gap:1.2cqw}
+.bb-bootname{font-size:5.2cqw;font-weight:750;letter-spacing:.01em}
+.bb-bootsub{font-size:1.35cqw;letter-spacing:.42em;opacity:.8}
+.bb-bootbar{width:26cqw;height:.6cqw;margin-top:3cqw}
+.bb-bootstep{font-size:1.25cqw;opacity:.75}
+</style>
+<div class="bb" id="bb">
+ <div class="bb-stage">
+  <div class="bb-bg"><div class="bb-orb a"></div><div class="bb-orb b"></div></div>
+  <div class="bb-ui">
+   <div class="bb-top">
+    <div class="bb-logo"><div class="bb-mark">B</div><span>Btnn<b>Brew</b></span></div>
+    <nav class="bb-tabs" id="bbTabs"></nav>
+    <div class="bb-clock"><span id="bbClock">13:15</span><div class="bb-avatar">B</div></div>
+   </div>
+   <div class="bb-info">
+    <div class="bb-stat"><span>CPU / GPU</span><b><em>58&deg;</em> / 54&deg;</b></div>
+    <div class="bb-stat"><span>RAM</span><b>212 <em>/ 512 MB</em></b><div class="bb-mini"><i style="width:41%"></i></div></div>
+    <div class="bb-stat"><span>HDD1 &middot; 1 TB</span><b>412 GB <em>free</em></b><div class="bb-mini"><i style="width:59%"></i></div></div>
+    <div class="bb-stat"><span>USB0 &middot; 128 GB</span><b>96 GB <em>free</em></b><div class="bb-mini"><i style="width:25%"></i></div></div>
+    <div class="bb-stat"><span>Console IP &middot; FTP</span><b>192.168.1.42 <em>&#9679;</em></b></div>
+    <div class="bb-stat"><span>Kernel</span><b>17559 <em>RGH</em></b></div>
+   </div>
+   <div class="bb-main">
+    <section class="bb-screen on" data-screen="Library" data-layout="flow" id="bbLib">
+     <div class="bb-layouts" id="bbLayouts"></div>
+     <div class="bb-hero">
+      <div class="bb-eyebrow" id="bbEyebrow">Xbox 360</div>
+      <div class="bb-title" id="bbTitle">Grand Theft Auto V</div>
+      <div class="bb-meta" id="bbMeta"></div>
+      <p class="bb-desc" id="bbDesc"></p>
+      <div class="bb-actions">
+       <button class="bb-btn launch" id="bbLaunch"><span class="bb-pad pad-a">A</span>Launch game</button>
+       <button class="bb-btn ghost" id="bbDetails"><span class="bb-pad pad-y">Y</span>Details</button>
+       <button class="bb-btn ghost" id="bbFav"><span class="bb-pad pad-x">X</span><span id="bbFavTxt">Favorite</span></button>
+      </div>
+     </div>
+     <div class="bb-count"><b id="bbPos">5 / 9</b>128 games &middot; scanned in 0.38s</div>
+     <div class="bb-flow" id="bbFlow"></div>
+    </section>
+    <section class="bb-screen" data-screen="Content">
+     <div class="bb-panel">
+      <div class="bb-card"><h3>Fast scan</h3>
+       <div class="bb-row"><div class="grow">Library cache</div><span class="val" id="bbScanVal">0.38s</span></div>
+       <div class="bb-row"><div class="grow">Incremental scan<div class="bb-bar"><i id="bbScanBar" style="width:100%"></i></div></div></div>
+       <div class="bb-row"><div class="grow">Scan paths</div><button class="bb-btn ghost" id="bbRescan" style="padding:.8cqw 1.6cqw;font-size:1.4cqw">Rescan</button></div>
+       <div class="bb-row"><div class="grow">Missing covers</div><span class="val">0</span></div>
+      </div>
+      <div class="bb-card"><h3>FTP &middot; FileZilla ready</h3>
+       <div class="bb-row"><div class="grow">Host</div><span class="val">192.168.1.42</span></div>
+       <div class="bb-row"><div class="grow">Port / protocol</div><span class="val">21 &middot; FTP</span></div>
+       <div class="bb-row"><div class="grow">Username / password</div><span class="val">btnn / &bull;&bull;&bull;&bull;&bull;&bull;</span></div>
+       <div class="bb-row"><div class="grow">Status</div><span class="val" style="color:var(--acc2)">&#9679; Listening</span></div>
+      </div>
+     </div>
+    </section>
+    <section class="bb-screen" data-screen="System">
+     <div class="bb-panel">
+      <div class="bb-card"><h3>Console</h3>
+       <div class="bb-row"><div class="grow">Temperatures</div><span class="val">58&deg; / 54&deg; / 51&deg; / 39&deg;</span></div>
+       <div class="bb-row"><div class="grow">RAM usage<div class="bb-bar"><i style="width:41%"></i></div></div><span class="val">212 MB</span></div>
+       <div class="bb-row"><div class="grow">Fan / uptime</div><span class="val">42% &middot; 2h 14m</span></div>
+       <div class="bb-row"><div class="grow">Profile / plugins</div><span class="val">Botond &middot; 3 active</span></div>
+      </div>
+      <div class="bb-card"><h3>Storage &amp; network</h3>
+       <div class="bb-row"><div class="grow">HDD1<div class="bb-bar"><i style="width:59%"></i></div></div><span class="val">412 GB free</span></div>
+       <div class="bb-row"><div class="grow">USB0<div class="bb-bar"><i style="width:25%"></i></div></div><span class="val">96 GB free</span></div>
+       <div class="bb-row"><div class="grow">IP address</div><span class="val">192.168.1.42</span></div>
+       <div class="bb-row"><div class="grow">Kernel / DashLaunch</div><span class="val">17559 / 3.21</span></div>
+      </div>
+     </div>
+    </section>
+    <section class="bb-screen" data-screen="Settings">
+     <div class="bb-panel">
+      <div class="bb-card"><h3>Colors &middot; fully customizable</h3>
+       <div class="bb-presets" id="bbPresets"></div>
+       <div class="bb-pickers">
+        <label class="bb-pick"><input type="color" id="pickAcc" value="#6fdc4e">Accent</label>
+        <label class="bb-pick"><input type="color" id="pickAcc2" value="#c9f79e">Highlight</label>
+        <label class="bb-pick"><input type="color" id="pickGlow" value="#2f7a3d">Glow</label>
+        <label class="bb-pick"><input type="color" id="pickBg" value="#070a08">Background</label>
+       </div>
+       <div class="bb-row" style="margin-top:.8cqw"><div class="grow">Background follows game</div><button class="bb-toggle on" id="bbFollow" aria-label="Background follows game"></button></div>
+      </div>
+      <div class="bb-card"><h3>Animation &amp; sound</h3>
+       <div class="bb-row"><div class="grow">Library layout</div><div class="bb-seg" id="bbLaySeg"></div></div>
+       <div class="bb-row"><div class="grow">Sound pack</div><div class="bb-seg" id="bbSndSeg"></div></div>
+       <div class="bb-row"><div class="grow">Sound volume</div><input class="bb-range" type="range" id="bbVol" min="0" max="100" value="70"></div>
+       <div class="bb-row"><div class="grow">Boot screen</div><button class="bb-btn ghost" id="bbReplay" style="padding:.8cqw 1.6cqw;font-size:1.4cqw">Replay</button></div>
+      </div>
+     </div>
+    </section>
+   </div>
+   <div class="bb-foot">
+    <span class="bb-hint"><span class="bb-pad pad-a">A</span>Select</span>
+    <span class="bb-hint"><span class="bb-pad pad-b">B</span>Back</span>
+    <span class="bb-hint"><span class="bb-pad pad-y">Y</span>Details</span>
+    <span class="bb-hint"><span class="bb-pad pad-x">X</span>Search</span>
+    <span class="right"><span>LB / RB &mdash; category</span><span>LT / RT &mdash; fast scroll</span></span>
+   </div>
+  </div>
+  <div class="bb-toast" id="bbToast"></div>
+  <div class="bb-boot" id="bbBoot">
+   <div class="bb-bootmark">B</div>
+   <div class="bb-bootname">Btnn<b>Brew</b></div>
+   <div class="bb-bootsub">Btnn's custom Homebrew</div>
+   <div class="bb-bootbar"><i id="bbBootFill"></i></div>
+   <div class="bb-bootstep" id="bbBootStep">Loading library cache&hellip;</div>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+var games=[
+ {t:"FUSE",sub:"Overstrike 9",y:"2013",g:"Action",p:"1-4 players",tu:"TU 2",d:"Four-player co-op shooter. Your trainer is ready from the details page, matched to this title update.",glow:"#7a4a16",glow2:"#2a1a08",art:"radial-gradient(120% 90% at 80% 0%,#ffb347,transparent 55%),linear-gradient(160deg,#3a2410,#120a04 70%)"},
+ {t:"Halo: Reach",sub:"Noble Team",y:"2010",g:"Shooter",p:"1-16 players",tu:"TU 1",d:"The fall of Reach, with every DLC map pack installed and grouped under the game.",glow:"#2c5f8a",glow2:"#0d2438",art:"radial-gradient(120% 90% at 20% 0%,#7fd4ff,transparent 55%),linear-gradient(160deg,#16324a,#060d16 70%)"},
+ {t:"Gears of War 3",sub:"Brothers to the end",y:"2011",g:"Shooter",p:"1-10 players",tu:"TU 6",d:"Campaign, Horde and Beast mode. All weapon skins and DLC detected.",glow:"#8a2c2c",glow2:"#380d0d",art:"radial-gradient(120% 90% at 80% 10%,#ff7a5c,transparent 55%),linear-gradient(160deg,#4a1616,#160606 70%)"},
+ {t:"Red Dead Redemption",sub:"Outlaws to the end",y:"2010",g:"Open world",p:"1 player",tu:"TU 8",d:"Undead Nightmare included. Last played three days ago, 62% complete.",glow:"#a8641e",glow2:"#3d2408",art:"radial-gradient(120% 80% at 50% 0%,#ffd27f,transparent 55%),linear-gradient(160deg,#5a3410,#1a0e04 70%)"},
+ {t:"Grand Theft Auto V",sub:"Los Santos",y:"2013",g:"Open world",p:"1 player",tu:"TU 27",d:"Both install discs verified. Mod menu plugin is off for this title.",glow:"#2f7a3d",glow2:"#123d22",art:"radial-gradient(120% 90% at 80% 0%,#9be15d,transparent 55%),linear-gradient(160deg,#1d4023,#07130a 70%)"},
+ {t:"Black Ops II",sub:"The future is black",y:"2012",g:"Shooter",p:"1-18 players",tu:"TU 18",d:"All four DLC packs plus Nuketown 2025, ready for system link.",glow:"#b3541e",glow2:"#40200a",art:"radial-gradient(120% 90% at 20% 0%,#ffab5c,transparent 55%),linear-gradient(160deg,#4a2a10,#160b04 70%)"},
+ {t:"Forza Horizon",sub:"Colorado",y:"2012",g:"Racing",p:"1-8 players",tu:"TU 4",d:"Rally expansion and every car pack installed. 41 cars in the garage.",glow:"#7a2c8a",glow2:"#2c0d38",art:"radial-gradient(120% 90% at 80% 0%,#e07fff,transparent 55%),linear-gradient(160deg,#38164a,#10061a 70%)"},
+ {t:"Skyrim",sub:"Dragonborn",y:"2011",g:"RPG",p:"1 player",tu:"TU 11",d:"Dawnguard, Hearthfire and Dragonborn. Save backed up yesterday.",glow:"#3d6b7a",glow2:"#12262e",art:"radial-gradient(120% 90% at 50% 0%,#a8e6ff,transparent 55%),linear-gradient(160deg,#1d3640,#060f14 70%)"},
+ {t:"Portal 2",sub:"Aperture",y:"2011",g:"Puzzle",p:"1-2 players",tu:"TU 2",d:"Co-op chambers unlocked. Peer Review DLC installed.",glow:"#1e6ba8",glow2:"#08263d",art:"radial-gradient(120% 90% at 20% 10%,#5cc8ff,transparent 55%),linear-gradient(160deg,#103a5a,#040f1a 70%)"}
+];
+var tabs=["Library","Content","System","Settings"];
+var layouts=[["flow","Coverflow"],["grid","Grid"],["wheel","Wheel"],["showcase","Showcase"]];
+var presets=[
+ ["Xbox","#6fdc4e","#c9f79e","#2f7a3d","#070a08"],
+ ["Ocean","#38b6ff","#a8e6ff","#14507a","#05090f"],
+ ["Violet","#a86bff","#e0c2ff","#4a2a7a","#0a0614"],
+ ["Sunset","#ff9a3d","#ffd27f","#7a4416","#100806"],
+ ["Crimson","#ff4d5e","#ffb3ba","#7a1622","#0f0507"],
+ ["Mono","#e8ece8","#ffffff","#3a403a","#080908"]
+];
+var packs=["Premium","Classic","Minimal","Off"];
+var defaults={sel:4,tab:"Library",layout:"flow",preset:0,custom:null,follow:true,pack:"Premium",vol:70,fav:{}};
+var state=defaults;
+try{if(window.hatchWidget&&window.hatchWidget.getState){var s=window.hatchWidget.getState(defaults);if(s&&typeof s==="object")state=Object.assign({},defaults,s);}}catch(e){}
+function save(){try{if(window.hatchWidget&&window.hatchWidget.setState)window.hatchWidget.setState(state);}catch(e){}}
+var $=function(id){return document.getElementById(id)},root=$("bb");
+/* --- UI sounds (synthesized in prototype; embedded samples in native build) --- */
+var AC=null;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;}
+function tone(f0,f1,dur,type,delay,vol){
+ var ac=audio();if(!ac)return;var t=ac.currentTime+(delay||0);
+ var o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((vol||.16)*(state.vol/100),t+.012);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.05);
+}
+function snd(kind){
+ if(state.pack==="Off")return;
+ var P=state.pack;
+ if(kind==="move"){if(P==="Premium")tone(660,880,.09,"sine",0,.10);else if(P==="Classic")tone(520,520,.06,"triangle",0,.12);else tone(900,900,.03,"sine",0,.06);}
+ else if(kind==="select"){tone(587,587,.1,"sine",0,.13);tone(880,880,.16,"sine",.07,.13);}
+ else if(kind==="back"){tone(660,440,.13,"sine",0,.11);}
+ else if(kind==="tab"){tone(494,740,.11,"sine",0,.10);}
+ else if(kind==="toggle"){tone(740,990,.08,"triangle",0,.11);}
+ else if(kind==="launch"){tone(392,392,.14,"sine",0,.13);tone(587,587,.14,"sine",.1,.13);tone(784,1047,.3,"sine",.2,.15);}
+ else if(kind==="boot"){tone(262,262,.5,"sine",0,.10);tone(392,392,.5,"sine",.14,.10);tone(523,523,.6,"sine",.28,.12);tone(784,784,.9,"sine",.42,.12);}
+ else if(kind==="error"){tone(220,185,.18,"triangle",0,.12);}
+}
+/* --- build UI --- */
+var flow=$("bbFlow"),covers=[];
+games.forEach(function(g,i){
+ var c=document.createElement("div");c.className="bb-cover";c.style.setProperty("--art",g.art);
+ c.innerHTML='<div class="strip">XBOX 360</div><div class="cs">'+g.sub+'</div><div class="ct">'+g.t+'</div>';
+ c.addEventListener("click",function(){if(i===state.sel){snd("launch");toast("Launching "+g.t+" …");}else select(i);});
+ flow.appendChild(c);covers.push(c);
+});
+var tabsEl=$("bbTabs");
+tabs.forEach(function(t){
+ var b=document.createElement("button");b.className="bb-tab";b.textContent=t;b.dataset.tab=t;
+ b.addEventListener("click",function(){state.tab=t;save();snd("tab");render();});
+ tabsEl.appendChild(b);
+});
+function seg(el,items,get,set){
+ items.forEach(function(it){
+  var b=document.createElement("button");b.textContent=it[1];b.dataset.v=it[0];
+  b.addEventListener("click",function(){set(it[0]);save();render();});
+  el.appendChild(b);
+ });
+ el._get=get;
+}
+seg($("bbLayouts"),layouts,function(){return state.layout},function(v){state.layout=v;snd("select");toast("Layout: "+v);});
+seg($("bbLaySeg"),layouts,function(){return state.layout},function(v){state.layout=v;state.tab="Library";snd("select");});
+seg($("bbSndSeg"),packs.map(function(p){return[p,p]}),function(){return state.pack},function(v){state.pack=v;snd("select");toast("Sound pack: "+v);});
+var presEl=$("bbPresets");
+presets.forEach(function(p,i){
+ var b=document.createElement("button");b.className="bb-preset";b.title=p[0];
+ b.style.background="linear-gradient(145deg,"+p[2]+","+p[1]+" 55%,"+p[3]+")";
+ b.addEventListener("click",function(){state.preset=i;state.custom=null;save();snd("select");render();toast(p[0]+" colors");});
+ presEl.appendChild(b);
+});
+[["pickAcc",1],["pickAcc2",2],["pickGlow",3],["pickBg",4]].forEach(function(pair){
+ $(pair[0]).addEventListener("input",function(e){
+  var cur=(state.custom||presets[state.preset].slice(1)).slice();
+  cur[pair[1]-1]=e.target.value;state.custom=cur;save();render();
+ });
+});
+$("bbFollow").addEventListener("click",function(){state.follow=!state.follow;save();snd("toggle");render();});
+$("bbVol").addEventListener("input",function(e){state.vol=+e.target.value;save();});
+$("bbVol").addEventListener("change",function(){snd("select");});
+var toastTimer=null;
+function toast(m){var t=$("bbToast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);}
+function select(i){state.sel=(i+games.length)%games.length;save();snd("move");render();}
+function colors(){
+ var c=state.custom||presets[state.preset].slice(1);
+ root.style.setProperty("--acc",c[0]);root.style.setProperty("--acc2",c[1]);
+ root.style.setProperty("--bgc",c[3]);
+ var g=games[state.sel];
+ root.style.setProperty("--glow",state.follow?g.glow:c[2]);
+ root.style.setProperty("--glow2",state.follow?g.glow2:c[2]);
+ $("pickAcc").value=c[0];$("pickAcc2").value=c[1];$("pickGlow").value=c[2];$("pickBg").value=c[3];
+}
+function coverTransform(i){
+ var off=i-state.sel;
+ if(off>games.length/2)off-=games.length;if(off<-games.length/2)off+=games.length;
+ var abs=Math.abs(off),L=state.layout,x=0,y=0,sc=1,rotY=0,rotZ=0,op=1;
+ if(L==="flow"){x=off*19.5;y=2;sc=off===0?1.06:Math.max(.6,.84-abs*.1);rotY=off===0?0:(off<0?36:-36);op=abs>3?0:(off===0?1:Math.max(.32,.85-abs*.16));}
+ else if(L==="wheel"){var a=off*17*Math.PI/180;x=Math.sin(a)*45;y=8+(1-Math.cos(a))*28;sc=off===0?1.06:Math.max(.6,.86-abs*.09);rotZ=off*8;op=abs>3?0:(off===0?1:Math.max(.3,.85-abs*.16));}
+ else if(L==="grid"){var col=i%5,row=Math.floor(i/5);x=(col-2)*19.6;y=4+(row-.5)*22.5;sc=i===state.sel?1.0:.9;op=1;}
+ else{ /* showcase */
+  if(off===0){x=29;y=0;sc=1.22;}
+  else{x=off*11-4;y=19;sc=.42;op=abs>3?0:.75;}
+ }
+ return{t:"translate(calc(-50% + "+x+"cqw),calc(-50% + "+y+"cqw)) rotateY("+rotY+"deg) rotateZ("+rotZ+"deg) scale("+sc+")",op:op,z:30-abs,off:off};
+}
+function render(){
+ colors();
+ var g=games[state.sel];
+ $("bbLib").dataset.layout=state.layout;
+ $("bbEyebrow").textContent="Xbox 360 · "+g.g;
+ $("bbTitle").textContent=g.t;
+ $("bbMeta").innerHTML='<span class="bb-chip hot">'+g.tu+'</span><span class="bb-chip">'+g.y+' · '+g.p+'</span>';
+ $("bbDesc").textContent=g.d;
+ $("bbPos").textContent=(state.sel+1)+" / "+games.length;
+ $("bbFavTxt").textContent=state.fav[g.t]?"Favorited":"Favorite";
+ covers.forEach(function(c,i){
+  var r=coverTransform(i);
+  c.style.transform=r.t;c.style.opacity=r.op;c.style.zIndex=r.z;
+  c.style.pointerEvents=r.op===0?"none":"auto";
+  c.style.filter=i===state.sel?"none":"brightness(.8) saturate(.88)";
+  c.classList.toggle("sel",i===state.sel);
+ });
+ document.querySelectorAll(".bb-tab").forEach(function(b){b.classList.toggle("on",b.dataset.tab===state.tab)});
+ document.querySelectorAll(".bb-screen").forEach(function(s){s.classList.toggle("on",s.dataset.screen===state.tab)});
+ [$("bbLayouts"),$("bbLaySeg"),$("bbSndSeg")].forEach(function(el){
+  var v=el._get();el.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+ });
+ document.querySelectorAll(".bb-preset").forEach(function(b,i){b.classList.toggle("on",!state.custom&&i===state.preset)});
+ $("bbFollow").classList.toggle("on",!!state.follow);
+ $("bbVol").value=state.vol;
+}
+$("bbLaunch").addEventListener("click",function(){snd("launch");toast("Launching "+games[state.sel].t+" …");});
+$("bbDetails").addEventListener("click",function(){snd("select");toast(games[state.sel].t+" — DLC, title updates, trainer, cover");});
+$("bbFav").addEventListener("click",function(){var t=games[state.sel].t;state.fav[t]=!state.fav[t];save();snd("toggle");render();toast(state.fav[t]?t+" added to favorites":t+" removed from favorites");});
+$("bbRescan").addEventListener("click",function(){
+ snd("select");var bar=$("bbScanBar"),val=$("bbScanVal");bar.style.width="6%";val.textContent="scanning…";
+ setTimeout(function(){bar.style.width="64%";},260);
+ setTimeout(function(){bar.style.width="100%";val.textContent="0.41s";snd("select");toast("128 games · 0 changed · scan done in 0.41s");},640);
+});
+document.addEventListener("keydown",function(e){
+ if(state.tab!=="Library")return;
+ if(e.key==="ArrowRight")select(state.sel+1);
+ else if(e.key==="ArrowLeft")select(state.sel-1);
+ else if(e.key==="ArrowDown"&&state.layout==="grid")select(state.sel+5);
+ else if(e.key==="ArrowUp"&&state.layout==="grid")select(state.sel-5);
+});
+var touchX=null;
+flow.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX},{passive:true});
+flow.addEventListener("touchend",function(e){if(touchX==null)return;var dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>36)select(state.sel+(dx<0?1:-1));touchX=null;},{passive:true});
+function clock(){var d=new Date();$("bbClock").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}
+clock();setInterval(clock,30000);
+/* --- boot screen --- */
+var bootTimers=[];
+function boot(withSound){
+ var bootEl=$("bbBoot"),fill=$("bbBootFill"),step=$("bbBootStep");
+ bootTimers.forEach(clearTimeout);bootTimers=[];
+ bootEl.classList.remove("gone");fill.style.width="0";
+ if(withSound)snd("boot");
+ var steps=[[8,"Loading library cache…"],[38,"128 games · covers ready"],[62,"Checking for changes on HDD1 / USB0…"],[84,"Starting FTP for FileZilla…"],[100,"Ready"]];
+ steps.forEach(function(s,i){bootTimers.push(setTimeout(function(){fill.style.width=s[0]+"%";step.textContent=s[1];},240+i*430));});
+ bootTimers.push(setTimeout(function(){bootEl.classList.add("gone");},240+steps.length*430+350));
+}
+$("bbBoot").addEventListener("click",function(){bootTimers.forEach(clearTimeout);$("bbBoot").classList.add("gone");snd("select");});
+$("bbReplay").addEventListener("click",function(){boot(true);});
+try{window.addEventListener("hatch-widget-state",function(e){if(e.detail&&e.detail.state){state=Object.assign({},defaults,e.detail.state);render();}});}catch(e){}
+render();boot(false);
+})();
+</script>
+</div></body></html>
